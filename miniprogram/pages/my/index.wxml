@@ -1,0 +1,24 @@
+<view class="page-shell">
+  <view class="profile">
+    <view class="avatar">{{viewer.orgName}}</view>
+    <view class="profile-main">
+      <view class="profile-name">林一舟</view>
+      <view class="profile-role">企业管理员 · {{viewer.orgName}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">我的发布</text>
+      <text class="card-count" id="my-badge-count">待处理 {{badgeCount}} 条</text>
+    </view>
+    <view class="stat-row">
+      <view class="stat" wx:for="{{tabs}}" wx:key="key">
+        <text class="stat-num">{{item.count}}</text>
+        <text class="stat-label">{{item.label}}</text>
+      </view>
+    </view>
+    <view class="card-foot">角标 {{badgeText || '无'}} · 共 {{total}} 条</view>
+    <t-button theme="primary" size="medium" bind:tap="goMyPublish">管理我的发布</t-button>
+  </view>
+</view>

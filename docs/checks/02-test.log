@@ -1,0 +1,8 @@
+# 单元测试证据
+
+命令：node node_modules/vitest/vitest.mjs run
+工作目录：仓库根
+exit_code=0
+文件统计行：Test Files  10 passed (10)
+用例统计行：Tests  94 passed (94)
+真实末行：Duration  5.26s (transform 902ms, setup 0ms, collect 1.48s, tests 79ms, environment 2ms, prepare 1.36s)

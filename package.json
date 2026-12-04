@@ -1,0 +1,22 @@
+{
+  "name": "clawhunt-2177-mini-my-publish",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会员空间平台小程序 · 我的发布页（六状态 Tab、管理操作、角标同步）",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:npm": "node scripts/build-npm.mjs",
+    "verify:reverse": "node scripts/reverse-control.mjs",
+    "check:all": "npm run typecheck && npm test && npm run verify:reverse",
+    "gen:config": "node scripts/gen-config.mjs",
+    "gen:checks": "node scripts/gen-checks.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tdesign-miniprogram": "1.18.0",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}

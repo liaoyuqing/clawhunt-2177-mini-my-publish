@@ -1,0 +1,9 @@
+<view class="page-shell">
+  <view class="page-title">资源广场</view>
+  <view class="page-subtitle">演示工程：本单只交付「我的发布」页与其管理操作</view>
+  <view class="entry-card">
+    <view class="entry-title">我发布的资源</view>
+    <view class="entry-desc">草稿、审核中、已上架、已驳回、已下架、已过期六个状态统一管理</view>
+    <t-button theme="primary" size="medium" bind:tap="goMyPublish">进入我的发布</t-button>
+  </view>
+</view>

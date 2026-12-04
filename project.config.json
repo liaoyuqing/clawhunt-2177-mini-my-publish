@@ -1,0 +1,108 @@
+{
+  "description": "2177 会员空间小程序 · 我的发布页（演示数据）",
+  "packOptions": {
+    "ignore": [
+      {
+        "value": "tests",
+        "type": "folder"
+      },
+      {
+        "value": "docs",
+        "type": "folder"
+      },
+      {
+        "value": "scripts",
+        "type": "folder"
+      },
+      {
+        "value": "node_modules",
+        "type": "folder"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "newFeature": true,
+    "coverView": true,
+    "nodeModules": true,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false,
+    "uglifyFileName": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "compileHotReLoad": false,
+    "useMultiFrameRuntime": true,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./miniprogram/"
+      }
+    ],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "compileWorklet": false,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false
+  },
+  "compileType": "miniprogram",
+  "appid": "wxe31bc806057b0c24",
+  "projectname": "clawhunt-2177-mini-my-publish",
+  "miniprogramRoot": "miniprogram/",
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "草稿",
+          "pathName": "pkg-resource/my-publish/index",
+          "query": "tab=draft"
+        },
+        {
+          "name": "审核中",
+          "pathName": "pkg-resource/my-publish/index",
+          "query": "tab=reviewing"
+        },
+        {
+          "name": "已上架",
+          "pathName": "pkg-resource/my-publish/index",
+          "query": "tab=published"
+        },
+        {
+          "name": "已驳回",
+          "pathName": "pkg-resource/my-publish/index",
+          "query": "tab=rejected"
+        },
+        {
+          "name": "已下架",
+          "pathName": "pkg-resource/my-publish/index",
+          "query": "tab=offline"
+        },
+        {
+          "name": "已过期",
+          "pathName": "pkg-resource/my-publish/index",
+          "query": "tab=expired"
+        }
+      ]
+    }
+  },
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
+}

@@ -1,0 +1,17 @@
+.entry-card {
+  margin: 24rpx 32rpx;
+  padding: 32rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+}
+
+.entry-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.entry-desc {
+  color: #8a8f99;
+  font-size: 24rpx;
+  margin: 12rpx 0 28rpx;
+}

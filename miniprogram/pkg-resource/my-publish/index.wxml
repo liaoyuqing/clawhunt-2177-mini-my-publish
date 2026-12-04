@@ -1,0 +1,104 @@
+<view class="page-shell">
+  <view class="header">
+    <view class="header-title">我的发布</view>
+    <view class="header-sub">共 {{total}} 条资源 · 待处理 {{pendingCount}} 条</view>
+  </view>
+
+  <view class="tabs-wrap">
+    <t-tabs class="tabs" value="{{activeTab}}" bind:change="onTabChange" space-evenly="{{true}}" swipeable="{{false}}">
+      <t-tab-panel
+        wx:for="{{tabs}}"
+        wx:key="key"
+        label="{{item.label}}"
+        value="{{item.key}}"
+        badge-props="{{ {count: item.count} }}"
+      ></t-tab-panel>
+    </t-tabs>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <t-loading theme="circular" size="24px" text="加载中"></t-loading>
+  </view>
+
+  <view wx:if="{{!loading && list.length === 0}}" class="empty-wrap">
+    <view class="empty-card">
+      <view class="empty-icon">—</view>
+      <view class="empty-text">{{emptyText}}</view>
+      <view class="empty-hint">{{emptyHint}}</view>
+    </view>
+  </view>
+
+  <view class="list">
+    <view class="card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}">
+      <view class="card-top">
+        <text class="card-title">{{item.title}}</text>
+        <t-tag theme="{{item.statusTheme}}" variant="light" size="small">{{item.statusText}}</t-tag>
+      </view>
+      <view class="card-tags">
+        <t-tag theme="primary" variant="light" size="small">{{item.typeLabel}}</t-tag>
+        <t-tag theme="default" variant="outline" size="small">{{item.categoryLabel}}</t-tag>
+        <text wx:if="{{item.colleague}}" class="colleague-tag">{{item.colleagueText}}</text>
+      </view>
+      <view wx:if="{{item.rejectReason}}" class="reject-reason">驳回原因：{{item.rejectReason}}</view>
+      <view class="card-meta">
+        <text class="meta-item">{{item.metaText}}</text>
+        <text class="meta-item">{{item.timeLabel}} {{item.timeText}}</text>
+      </view>
+      <view class="card-expiry">
+        <text class="expiry-text expiry-{{item.expiryTone}}">{{item.expiryText}}</text>
+        <text wx:if="{{item.expiringSoon}}" class="soon-tag">即将到期</text>
+      </view>
+      <view class="card-ops">
+        <t-button
+          wx:for="{{item.actions}}"
+          wx:for-item="act"
+          wx:key="key"
+          class="op-btn op-{{act.key}}"
+          size="small"
+          theme="{{act.primary ? 'primary' : 'default'}}"
+          variant="{{act.primary ? 'base' : 'outline'}}"
+          content="{{act.label}}"
+          data-id="{{item.id}}"
+          data-action="{{act.key}}"
+          bind:tap="onAction"
+        ></t-button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loadingMore}}" class="loading-more">
+    <t-loading theme="circular" size="18px" text="加载更多"></t-loading>
+  </view>
+  <view wx:if="{{!loadingMore && !hasMore && list.length > 0}}" class="list-end">没有更多了</view>
+
+  <view wx:if="{{confirmVisible}}" class="mask" catch:tap="onConfirmCancel">
+    <view class="dialog" catch:tap="noop">
+      <view class="dialog-title">{{confirm.title}}</view>
+      <view class="dialog-body">{{confirm.content}}</view>
+      <view class="dialog-actions">
+        <t-button size="medium" variant="outline" content="{{confirm.cancelText}}" bind:tap="onConfirmCancel"></t-button>
+        <t-button size="medium" theme="{{confirm.tone}}" content="{{confirm.confirmText}}" bind:tap="onConfirmOk"></t-button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{reasonVisible}}" class="mask" catch:tap="closeReason">
+    <view class="sheet" catch:tap="noop">
+      <view class="sheet-title">选择下架原因</view>
+      <view
+        wx:for="{{reasons}}"
+        wx:key="value"
+        class="reason {{selectedReason === item.value ? 'reason-active' : ''}}"
+        data-value="{{item.value}}"
+        catch:tap="onReasonSelect"
+      >
+        <text>{{item.label}}</text>
+        <t-icon wx:if="{{selectedReason === item.value}}" name="check" size="18px" color="#0052d9"></t-icon>
+      </view>
+      <view class="sheet-actions">
+        <t-button size="medium" variant="outline" content="取消" bind:tap="closeReason"></t-button>
+        <t-button size="medium" theme="danger" content="下一步" bind:tap="onReasonConfirm"></t-button>
+      </view>
+    </view>
+  </view>
+</view>

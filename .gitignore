@@ -1,0 +1,6 @@
+node_modules/
+*.log.md
+.DS_Store
+coverage/
+docs/checks/_tmp/
+miniprogram/config.generated.ts

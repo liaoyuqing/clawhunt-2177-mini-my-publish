@@ -1,0 +1,252 @@
+.header {
+  padding: 32rpx 32rpx 8rpx;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.header-sub {
+  color: #8a8f99;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+.tabs-wrap {
+  background: #ffffff;
+  margin-top: 16rpx;
+}
+
+/* 六个状态全部平铺在一屏内：压缩 TDesign 标签页的内边距与字号 */
+.tabs {
+  --td-tab-font: 22rpx/32rpx PingFang SC, Microsoft YaHei, Arial;
+  --td-tab-item-height: 88rpx;
+  --td-spacer-2: 10rpx;
+}
+
+.loading-wrap,
+.empty-wrap {
+  padding: 80rpx 0;
+  display: flex;
+  justify-content: center;
+}
+
+.empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64rpx 40rpx;
+  margin: 24rpx 32rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  width: 100%;
+}
+
+.empty-icon {
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #f2f3f5;
+  color: #c6c9d1;
+  font-size: 40rpx;
+}
+
+.empty-text {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  color: #5e5e5e;
+}
+
+.empty-hint {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #a6a6a6;
+  text-align: center;
+}
+
+.list {
+  padding: 20rpx 24rpx 0;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 42rpx;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
+  flex-wrap: wrap;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #8a8f99;
+  font-size: 22rpx;
+  margin-top: 18rpx;
+}
+
+.card-expiry {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+}
+
+.expiry-normal {
+  color: #5e5e5e;
+}
+
+.expiry-warning {
+  color: #e37318;
+}
+
+.expiry-muted {
+  color: #a6a6a6;
+}
+
+.colleague-tag {
+  font-size: 20rpx;
+  color: #0052d9;
+  background: #e8f0ff;
+  border-radius: 6rpx;
+  padding: 2rpx 10rpx;
+}
+
+.soon-tag {
+  font-size: 20rpx;
+  color: #e37318;
+  border: 1rpx solid #f6c69a;
+  border-radius: 6rpx;
+  padding: 1rpx 8rpx;
+  background: #fff1e9;
+}
+
+.reject-reason {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #d54941;
+  background: #fff0ed;
+  border-radius: 10rpx;
+  padding: 12rpx 16rpx;
+  line-height: 32rpx;
+}
+
+.card-ops {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  margin-top: 22rpx;
+  border-top: 1rpx solid #f3f3f3;
+  padding-top: 20rpx;
+}
+
+.loading-more,
+.list-end {
+  text-align: center;
+  color: #a6a6a6;
+  font-size: 22rpx;
+  padding: 24rpx 0 40rpx;
+}
+
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog {
+  width: 600rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx 28rpx;
+}
+
+.dialog-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.dialog-body {
+  font-size: 26rpx;
+  color: #5e5e5e;
+  line-height: 40rpx;
+  margin: 24rpx 0 32rpx;
+  text-align: center;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.dialog-actions t-button {
+  flex: 1;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 32rpx 32rpx 48rpx;
+}
+
+.sheet-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.reason {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 12rpx;
+  border-bottom: 1rpx solid #f3f3f3;
+  font-size: 28rpx;
+}
+
+.reason-active {
+  color: #0052d9;
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}

@@ -1,0 +1,59 @@
+.step-bar {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  background: #ffffff;
+}
+
+.step {
+  font-size: 24rpx;
+  color: #a6a6a6;
+}
+
+.step-done {
+  color: #0052d9;
+  font-weight: 600;
+}
+
+.step-line {
+  flex: 1;
+  height: 2rpx;
+  background: #e8e8e8;
+  margin: 0 20rpx;
+}
+
+.reject-banner {
+  display: flex;
+  gap: 14rpx;
+  align-items: flex-start;
+  margin: 24rpx 32rpx 0;
+  background: #fff0ed;
+  border-radius: 16rpx;
+  padding: 22rpx;
+}
+
+.reject-text {
+  color: #d54941;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.form-card {
+  margin: 24rpx 32rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 8rpx 24rpx;
+}
+
+.tips {
+  color: #8a8f99;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  margin: 0 40rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+  margin: 40rpx 32rpx;
+}

@@ -1,0 +1,7 @@
+# 类型检查证据
+
+命令：node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json
+工作目录：仓库根
+exit_code=0
+stdout 行数=0
+真实末行：(无输出)

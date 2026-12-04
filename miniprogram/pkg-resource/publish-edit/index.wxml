@@ -1,0 +1,27 @@
+<view class="page-shell">
+  <view class="step-bar">
+    <view class="step {{step >= 1 ? 'step-done' : ''}}">1 基本信息</view>
+    <view class="step-line"></view>
+    <view class="step {{step >= 2 ? 'step-done' : ''}}">2 资源详情</view>
+  </view>
+
+  <view wx:if="{{rejectReason}}" class="reject-banner">
+    <t-icon name="error-circle" size="20px" color="#d54941"></t-icon>
+    <view class="reject-text">驳回原因：{{rejectReason}}</view>
+  </view>
+
+  <view class="form-card">
+    <t-input label="标题" value="{{title}}" disabled="{{readonly}}" bind:change="onTitleInput"></t-input>
+    <t-input label="类型" value="{{typeLabel}}" disabled="{{true}}"></t-input>
+    <t-input label="分类" value="{{categoryLabel}}" disabled="{{true}}"></t-input>
+    <t-input label="有效期至" value="{{expireText}}" disabled="{{true}}"></t-input>
+    <t-textarea label="详情描述" value="{{description}}" disabled="{{readonly}}" maxlength="200"></t-textarea>
+  </view>
+
+  <view class="tips">演示工程：本页对应发布流程第 2 步，用于验证「已驳回 / 已下架」进入修改时能回显已保存内容。</view>
+
+  <view class="actions">
+    <t-button size="medium" variant="outline" content="返回" bind:tap="onBack"></t-button>
+    <t-button size="medium" theme="primary" content="{{readonly ? '关闭' : '保存并提交审核'}}" bind:tap="onSubmit"></t-button>
+  </view>
+</view>
