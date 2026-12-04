@@ -2,7 +2,23 @@
 
 命令：node node_modules/vitest/vitest.mjs run
 工作目录：仓库根
+执行时间：2026-12-04 12:27（Asia/Shanghai）
 exit_code=0
 文件统计行：Test Files  10 passed (10)
 用例统计行：Tests  94 passed (94)
-真实末行：Duration  5.26s (transform 902ms, setup 0ms, collect 1.48s, tests 79ms, environment 2ms, prepare 1.36s)
+真实末行：Duration  5.30s (transform 887ms, setup 0ms, collect 1.40s, tests 74ms, environment 2ms, prepare 1.81s)
+
+## 用例分布（10 个测试文件，共 94 条）
+
+| 测试文件 | 覆盖点 | 用例数 |
+| --- | --- | --- |
+| tests/status.test.ts | 六状态定义、Tab 顺序与文案、各状态可用操作与流转 | 16 |
+| tests/summary.test.ts | 计数规整、待处理数、角标文案、操作后计数修正 | 11 |
+| tests/expiry.test.ts | 自然日剩余天数、7 天橙色预警、长期有效、已过期 | 11 |
+| tests/view-model.test.ts | 列表项标签、指标、时间与到期文案 | 10 |
+| tests/operations.test.ts | 列表与 summary 接口、删除、下架、续期、重新提交、AC3 同步 | 16 |
+| tests/badge.test.ts | 角标状态构建、写存储与 tabBar、清空 | 7 |
+| tests/flows.test.ts | 删除/下架二次确认文案、下架原因校验、续期提示 | 7 |
+| tests/config.test.ts | 环境变量缺失即 ConfigError、不设默认值 | 7 |
+| tests/permissions.test.ts | 同事发布判定（非本人发布） | 5 |
+| tests/paging.test.ts | 分页状态、去重追加、到底判定 | 4 |

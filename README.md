@@ -63,11 +63,19 @@ docs/checks/       证据日志
 docs/screenshots/  截图
 ```
 
-## 六个状态 Tab 与单页多入口
+## 六个状态 Tab 与单页多入口（如何用入口参数造状态）
 
-六个 Tab 是同一个页面实例的不同状态，页面支持入口参数 `tab`，取值 `draft|reviewing|published|rejected|offline|expired`。切换 Tab 与带参进入走同一套渲染与校验路径（`onLoad` → `onTabChange` → `refresh`），不绕过任何判定。
+六个 Tab 是同一个页面实例的不同状态，页面支持入口参数 `tab`，取值 `draft|reviewing|published|rejected|offline|expired`；缺省或非法值落到 `draft`（`miniprogram/pkg-resource/my-publish/index.ts:50` 的 `isResourceStatus` 守卫）。切换 Tab 与带参进入走同一套渲染与路径（`onLoad` → `refresh` / `onTabChange` → `refresh`），不绕过任何判定，因此截图反映的是真实运行状态，不是写死的静态页。
 
-`project.config.json` 的 `condition` 已为六个 Tab 各配一个编译模式，便于直接打开指定状态取证。
+造状态的三种方式：
+
+1. 开发者工具编译模式：`project.config.json` 的 `condition.miniprogram.list` 已预置 6 条（草稿 / 审核中 / 已上架 / 已驳回 / 已下架 / 已过期），点击工具栏「编译模式」下拉即可直接进入指定状态。
+2. 手动改启动参数：在工具栏「添加编译模式」里填页面 `pkg-resource/my-publish/index`，启动参数填 `tab=published` 这类键值对，重新编译即进入该状态。
+3. 代码内导航：`wx.navigateTo({ url: '/pkg-resource/my-publish/index?tab=offline' })`。
+
+已驳回与已下架的「查看原因并修改 / 修改后重新提交」会跳到 `pkg-resource/publish-edit/index?step=2&mode=edit&id=<资源 id>`，第 2 步按 id 读回原标题、类型、分类、有效期与驳回原因。
+
+演示数据固定 18 条，六个状态的条数依次为 2 / 1 / 12 / 1 / 1 / 1；已上架 12 条等于「第一页 10 条 + 第二页 2 条」，正好可演示上拉加载与「没有更多了」。
 
 ## 接口约定（mock 与真实实现一致）
 
@@ -76,6 +84,17 @@ docs/screenshots/  截图
 - `POST /api/v1/resources/{id}/offline`（body：`reason`）、`POST /api/v1/resources/{id}/renew`、`POST /api/v1/resources/{id}/resubmit`、`DELETE /api/v1/resources/{id}`
 
 对接点在 `miniprogram/services/resource.ts`：把 `createResourceService()` 的实现换成 `wx.request` 即可，页面与纯逻辑层不需要改动。
+
+## 证据索引
+
+| 位置 | 内容 |
+| --- | --- |
+| docs/checks/01-typecheck.log | tsc --noEmit 的命令、exit_code、真实末行 |
+| docs/checks/02-test.log | vitest run 的命令、exit_code、文件与用例统计行、真实末行、用例分布 |
+| docs/checks/03-ac-states.log | AC 状态台账，固定字段 AC / 检查项 / 期望值 / 实测值 / 证据文件 |
+| docs/checks/04-reverse-control.log | 反向对照三条，每条含改坏后的失败断言原文、失败用例数、还原后的通过数 |
+| docs/screenshots/INDEX.md | 17 张截图的逐张说明与对应 AC |
+| docs/screenshots/*.jpg | 模拟器实拍截图（六状态 Tab、即将到期、同事发布、二次确认、角标同步、空态、分页、第 2 步回显） |
 
 ## 反向对照
 

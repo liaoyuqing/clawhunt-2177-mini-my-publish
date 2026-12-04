@@ -61,6 +61,17 @@ function lastLines(text, n) {
     .slice(-n);
 }
 
+/** 从 vitest 输出里抓「Test Files / Tests」统计行，用于记录本次变红的用例数 */
+function statsOf(text) {
+  const out = [];
+  text.split(/\r?\n/).forEach((line) => {
+    if (/^\s*(Test Files|Tests)\s/.test(line)) {
+      out.push(line.trim());
+    }
+  });
+  return out;
+}
+
 lines.push('# 反向对照记录');
 lines.push('');
 lines.push('做法：把仓库复制到临时目录，逐个改坏一处实现后只跑对应用例文件，确认转红；');
@@ -95,12 +106,14 @@ for (const item of CASES) {
   lines.push('## ' + item.name);
   lines.push('命令：node node_modules/vitest/vitest.mjs run ' + item.expect);
   lines.push('exit_code=' + broken.code + '（期望非 0）');
+  statsOf(broken.text).forEach((line) => lines.push('统计：' + line));
   lastLines(broken.text, 6).forEach((line) => lines.push('  ' + line));
   const redOk = broken.code !== 0;
 
   fs.writeFileSync(target, original, 'utf8');
   const restored = runVitest(work, item.expect);
   lines.push('还原后 exit_code=' + restored.code + '（期望 0）');
+  statsOf(restored.text).forEach((line) => lines.push('统计：' + line));
   lastLines(restored.text, 4).forEach((line) => lines.push('  ' + line));
   const greenOk = restored.code === 0;
   lines.push('结论：' + (redOk && greenOk ? '改坏转红、还原转绿，对照成立' : '对照不成立'));

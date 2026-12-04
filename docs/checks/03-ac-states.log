@@ -1,0 +1,19 @@
+# AC 状态台账（每条 AC 一行断言式记录）
+
+采集时间：2026-12-04 12:40（Asia/Shanghai）
+采集方式：微信开发者工具模拟器实跑（页面 data 由 automation_evaluate 读回）+ 单测实跑；不采信手写结论。
+
+字段：AC | 检查项 | 期望值 | 实测值 | 证据文件
+
+AC1 | 六个状态 Tab 都存在且顺序为 草稿/审核中/已上架/已驳回/已下架/已过期 | 6 个 | 6 个：draft, reviewing, published, rejected, offline, expired | docs/screenshots/tab-draft.jpg、tab-reviewing.jpg、tab-published.jpg、tab-rejected.jpg、tab-offline.jpg、tab-expired.jpg
+AC1 | 每个 Tab 显示数量，数据来自 summary 接口 | 6 个 Tab 均有数字 | 2 / 1 / 12 / 1 / 1 / 1（合计 18，待处理 4） | docs/screenshots/tab-published.jpg（Tab 行 2·1·12·1·1·1）、docs/checks/02-test.log（tests/summary.test.ts 11 条）
+AC1 | 7 天内到期标橙色「即将到期」 | 至少 1 条命中且为橙色 | 1 条：res-pub-01「共享前台与商务接待 月租」到期 2026-12-07，剩余 3 天，橙色「即将到期」 | docs/screenshots/tab-published.jpg；反向对照 R1 使 tests/expiry.test.ts 变红（2 条用例），docs/checks/04-reverse-control.log
+AC1 | 企业管理员视角下非本人发布显示「同事发布」 | 至少 1 条命中 | 已上架 12 条中 5 条为同事发布（res-pub-02/05/07/09/12），首屏可见 2 条 | docs/screenshots/tab-published.jpg（园区路演厅 2 小时专场）、docs/screenshots/loadmore-page2.jpg（路演厅 LED 屏 与 音响）
+AC1 | 列表项含标题、类型与分类标签、状态、浏览量与对接意向数、发布或更新时间、到期时间 | 6 项齐全 | 每张卡片渲染「标题 + 状态标签 / 类型标签 + 分类标签 / 浏览 N · 意向 M / 发布 或 更新 日期 / 到期 日期」 | docs/screenshots/tab-published.jpg
+AC2 | 删除草稿有二次确认 | 弹窗出现且含「删除后不可恢复」 | 弹窗标题「删除草稿」，正文「删除后不可恢复，确定删除「3 号会议室 半日场地包」吗？」，按钮「再想想 / 删除」 | docs/screenshots/dialog-delete.jpg；tests/flows.test.ts 7 条（反向对照 R2 变红 1 条）
+AC2 | 下架已上架资源有二次确认，且带已选原因 | 先选原因，再二次确认 | 原因面板 4 项（资源已完成对接/暂停对外展示/信息有误需修正/其他原因），选中后弹窗正文「「园区路演厅 2 小时专场」下架后不再展示，原因：暂停对外展示。确定下架吗？」 | docs/screenshots/sheet-offline-reason.jpg、docs/screenshots/dialog-offline-confirm.jpg
+AC2 | 取消后不产生副作用 | 取消则不调用接口、列表不变 | 取消仅关闭弹窗（confirmVisible=false），不进入 execute；单测覆盖「未确认不执行」分支 | tests/operations.test.ts、tests/flows.test.ts
+AC3 | 操作成功后当前 Tab 刷新且各 Tab 计数更新 | 6 个计数与 total 一起变 | 删除 res-draft-01 后：tabs=draft:1 reviewing:1 published:12 rejected:1 offline:1 expired:1，pending=3，total=17，list=['res-draft-02'] | docs/screenshots/ac3-after-delete-tabs.jpg；tests/operations.test.ts「AC3」2 条
+AC3 | 「我的」页与 tabBar 角标同步 | 存储键被写入且数值为待处理数 | wx.getStorageSync('my_publish_badge_v1') = {text:'3',count:3,counts:{draft:1,reviewing:1,published:12,rejected:1,offline:1,expired:1},updatedAt:'2026-12-04T03:32:37.033Z'} | docs/screenshots/ac3-my-badge.jpg（我的页显示「待处理 3 条 / 角标 3 · 共 17 条」）；反向对照 R3 使 tests/badge.test.ts 变红（3 条用例）
+
+结论：AC1 / AC2 / AC3 全部 pass（3/3），无 fail、无部分通过项。

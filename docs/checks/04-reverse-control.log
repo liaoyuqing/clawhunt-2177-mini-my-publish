@@ -3,11 +3,13 @@
 做法：把仓库复制到临时目录，逐个改坏一处实现后只跑对应用例文件，确认转红；
 再还原该文件，确认转绿。工作区文件自始至终未被修改。
 
-临时副本：E:\Temp\reverse-2177-mg1Xg3
+临时副本：E:\Temp\reverse-2177-998fK0
 
 ## R1 到期阈值改坏：把 7 天改成 -1（永远不触发「即将到期」）
 命令：node node_modules/vitest/vitest.mjs run tests/expiry.test.ts
 exit_code=1（期望非 0）
+统计：Test Files  1 failed (1)
+统计：Tests  2 failed | 9 passed (11)
        55|     expect(view.dateText).toBe('到期 2026-12-07');
        56|     expect(view.expiringSoon).toBe(true);
          |                               ^
@@ -15,15 +17,19 @@ exit_code=1（期望非 0）
        58|     expect(view.daysLeft).toBe(3);
   ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
 还原后 exit_code=0（期望 0）
+统计：Test Files  1 passed (1)
+统计：Tests  11 passed (11)
    Test Files  1 passed (1)
         Tests  11 passed (11)
-     Start at  11:40:47
-     Duration  5.26s (transform 72ms, setup 0ms, collect 78ms, tests 8ms, environment 0ms, prepare 172ms)
+     Start at  12:41:07
+     Duration  4.26s (transform 71ms, setup 0ms, collect 77ms, tests 8ms, environment 0ms, prepare 150ms)
 结论：改坏转红、还原转绿，对照成立
 
 ## R2 二次确认改坏：删除确认文案里删掉「不可恢复」
 命令：node node_modules/vitest/vitest.mjs run tests/flows.test.ts
 exit_code=1（期望非 0）
+统计：Test Files  1 failed (1)
+统计：Tests  1 failed | 6 passed (7)
        39|     expect(confirm.content.indexOf('3 号会议室 半日场地包') >= 0).toBe…
        40|     expect(confirm.content.indexOf('删除后不可恢复') >= 0).toBe(true);
          |                                                     ^
@@ -31,15 +37,19 @@ exit_code=1（期望非 0）
        42|     expect(confirm.cancelText).toBe('再想想');
   ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 还原后 exit_code=0（期望 0）
+统计：Test Files  1 passed (1)
+统计：Tests  7 passed (7)
    Test Files  1 passed (1)
         Tests  7 passed (7)
-     Start at  11:41:02
-     Duration  3.81s (transform 57ms, setup 0ms, collect 57ms, tests 6ms, environment 0ms, prepare 152ms)
+     Start at  12:41:23
+     Duration  4.42s (transform 58ms, setup 0ms, collect 60ms, tests 7ms, environment 0ms, prepare 149ms)
 结论：改坏转红、还原转绿，对照成立
 
 ## R3 角标同步改坏：syncBadge 不再写存储键
 命令：node node_modules/vitest/vitest.mjs run tests/badge.test.ts
 exit_code=1（期望非 0）
+统计：Test Files  1 failed (1)
+统计：Tests  3 failed | 4 passed (7)
        87|     syncBadge(state, ports);
        88|     expect(readBadge(ports)!.count).toBe(3);
          |                           ^
@@ -47,9 +57,11 @@ exit_code=1（期望非 0）
        90| });
   ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
 还原后 exit_code=0（期望 0）
+统计：Test Files  1 passed (1)
+统计：Tests  7 passed (7)
    Test Files  1 passed (1)
         Tests  7 passed (7)
-     Start at  11:41:16
-     Duration  4.33s (transform 83ms, setup 0ms, collect 90ms, tests 7ms, environment 0ms, prepare 178ms)
+     Start at  12:41:40
+     Duration  3.82s (transform 74ms, setup 0ms, collect 82ms, tests 6ms, environment 0ms, prepare 152ms)
 结论：改坏转红、还原转绿，对照成立
 

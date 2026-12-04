@@ -2,6 +2,10 @@
 
 命令：node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json
 工作目录：仓库根
+执行时间：2026-12-04 12:26（Asia/Shanghai）
 exit_code=0
 stdout 行数=0
+stderr 行数=0
 真实末行：(无输出)
+
+说明：stdout 与 stderr 都没有任何一行，说明 10 个测试文件与 miniprogram 下全部 TS 源码在 strict 模式下无类型错误。
